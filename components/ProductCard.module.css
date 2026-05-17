@@ -1,0 +1,233 @@
+.card {
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  transition: background 0.3s;
+  position: relative;
+}
+
+.card:hover {
+  background: #f5edd7;
+}
+
+.imageWrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(145deg, var(--cream3), var(--cream2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.placeholder {
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  color: rgba(78, 205, 196, 0.35);
+}
+
+.badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1;
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  background: var(--ink);
+  color: var(--gold);
+}
+
+.body {
+  padding: 1.4rem 1.4rem 0.6rem;
+}
+
+.category {
+  font-size: 0.58rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.3rem;
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.desc {
+  font-size: 0.78rem;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-top: 0.4rem;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.footer {
+  padding: 0.6rem 1.4rem 1.4rem;
+  margin-top: auto;
+}
+
+.price {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+}
+
+.priceSub {
+  font-size: 0.72rem;
+  font-weight: 300;
+  color: var(--muted);
+}
+
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.sizePill {
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border2);
+  cursor: pointer;
+  color: var(--muted);
+  background: transparent;
+  font-family: var(--font-sans);
+  transition: all 0.2s;
+}
+
+.sizePill:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.sizeActive {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--gold);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.8rem;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border2);
+}
+
+.qtyBtn {
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  font-family: var(--font-sans);
+}
+
+.qtyBtn:hover {
+  background: var(--cream3);
+}
+
+.qtyVal {
+  width: 28px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+
+.gift {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  font-family: var(--font-sans);
+  padding: 0;
+}
+
+.giftBox {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.giftOn .giftBox {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.giftOn .giftBox::after {
+  content: "✓";
+  font-size: 0.55rem;
+  color: var(--ink);
+}
+
+.giftOn {
+  color: var(--gold);
+}
+
+.addBtn {
+  width: 100%;
+  padding: 0.72rem;
+  background: var(--ink);
+  color: var(--gold);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.addBtn:hover {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+.addedBtn {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+}

@@ -1,65 +1,141 @@
+"use client";
+
 import Image from "next/image";
+
+const navLinks = ["Home", "Collections", "About", "Contact"];
+
+const categories = [
+  { num: "01", name: "Women's Perfumes", img: "/img1.png" },
+  { num: "02", name: "Men's Perfumes", img: "/img2.png" },
+  { num: "03", name: "Body Collection", img: "/img3.png" },
+  { num: "04", name: "Hair Mist", img: "/img4.png" },
+  { num: "05", name: "Makeup", img: "/img5.png" },
+];
+
+const stripItems = [
+  "Women's Perfume",
+  "Men's Perfume",
+  "Body Collection",
+  "Hair Mist",
+  "Makeup",
+  "Luxury Gifting",
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <main className="home-page">
+      <header className="home-header">
+        <div className="home-brand">
+          Amani <span>Wishes</span>
+        </div>
+
+        <div className="nav-links-wrap">
+          {navLinks.map((item) => (
+            <a key={item} href={`#${item.toLowerCase()}`} className="nav-link">
+              {item}
+            </a>
+          ))}
+        </div>
+
+        <a href="#collections" className="nav-btn">
+          Shop Now
+        </a>
+      </header>
+
+      <div className="home-strip" style={{ marginTop: "64px" }}>
+        <div className="strip-track">
+          {[...stripItems, ...stripItems].map((item, i) => (
+            <span key={`${item}-${i}`} className="strip-item">
+              {item}
+              <span className="strip-dot" />
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <section id="home" className="hero-section">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/hero.png"
+          alt="Amani Wishes"
+          fill
+          className="hero-bg-img"
           priority
+          style={{ objectFit: "cover", objectPosition: "top center" }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+      </section>
+
+      
+
+      <section id="collections" className="collections-section">
+        
+
+        <div className="category-grid">
+          {categories.map((cat) => (
+            <a key={cat.num} href="/collections" className="cat-card">
+              <div className="cat-card-img">
+                <Image
+                  src={cat.img}
+                  alt={cat.name}
+                  fill
+                  style={{ objectFit: "cover" }}
+                />
+                <div className="cat-card-overlay">
+                  <span className="cat-card-overlay-label">Explore</span>
+                </div>
+              </div>
+              <div className="cat-card-body">
+                <p className="cat-num">{cat.num}</p>
+                <h3>{cat.name}</h3>
+                <span className="cat-link">View collection →</span>
+                <div className="cat-card-teal-dot" />
+              </div>
+            </a>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+      </section>
+
+      <section id="about" className="about-section">
+        <div className="about-wrap">
+          <div className="about-left">
+            <p className="about-eyebrow">About Amani Wishes</p>
+            <h2>Soft luxury with timeless elegance</h2>
+            <p>
+              Amani Wishes combines luxury perfume-inspired scents with feminine
+              beauty essentials designed to feel elegant, soft, and
+              unforgettable. Every collection is curated for women who love
+              confidence, sophistication, and modern luxury.
+            </p>
+            <a href="#collections" className="btn-outline-gold">
+              Discover More
+            </a>
+          </div>
+
+          <div className="about-right">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src="/logo.png"
+              alt="Amani Wishes"
+              width={220}
+              height={140}
+              className="about-logo"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <p>Since the beginning</p>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <footer id="contact" className="home-footer">
+        <div className="footer-brand">Amani Wishes</div>
+
+        <div className="footer-links">
+          {["Instagram", "Contact", "Location", "Privacy"].map((link) => (
+            <a key={link} href="#" className="footer-link">
+              {link}
+            </a>
+          ))}
+        </div>
+
+        <p>© 2026 Amani Wishes. All rights reserved.</p>
+      </footer>
+    </main>
   );
 }
