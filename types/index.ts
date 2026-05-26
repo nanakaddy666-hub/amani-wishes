@@ -1,16 +1,27 @@
 // ─── Product ────────────────────────────────────────────────
 export type Category = "women" | "men" | "body" | "hair" | "makeup";
 
-export type MakeupSub = "eyes" | "lips" | "eyeshadow" | "lipstick" | "lipgloss";
+export type MakeupSub =
+  | "eyes"
+  | "lips"
+  | "eyeshadow"
+  | "lipstick"
+  | "lipgloss";
+
+export interface ProductVariant {
+  size: string;
+  price: number;
+}
 
 export interface Product {
   id: string;
   name: string;
   category: Category;
-  sub?: MakeupSub;
+  sub?: MakeupSub | null;
   description: string;
   price: number;
   sizes: string[];
+  variants?: ProductVariant[];
   badge?: string | null;
   image?: string | null;
   icon: string;
@@ -31,7 +42,11 @@ export interface CartItem {
 }
 
 // ─── Order ───────────────────────────────────────────────────
-export type OrderStatus = "new" | "in_progress" | "completed" | "cancelled";
+export type OrderStatus =
+  | "new"
+  | "in_progress"
+  | "completed"
+  | "cancelled";
 
 export interface OrderItem {
   productId: string;

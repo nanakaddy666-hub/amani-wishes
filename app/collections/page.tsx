@@ -1,13 +1,25 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
+import {
+  Suspense,
+  useMemo,
+  useState,
+  useEffect,
+} from "react";
+
 import { useSearchParams } from "next/navigation";
+
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 import ProductCard from "@/components/ProductCard";
-import { PRODUCTS } from "@/data/products";
-import type { Category, MakeupSub } from "@/types";
+
+import type {
+  Category,
+  MakeupSub,
+  Product,
+} from "@/types";
+
 import styles from "./page.module.css";
 
 const CATS: { id: Category; label: string }[] = [
@@ -26,7 +38,10 @@ const CAT_IMAGES: Record<Category, string> = {
   makeup: "/img5.png",
 };
 
-const MAKEUP_SUBS: { id: MakeupSub | "all"; label: string }[] = [
+const MAKEUP_SUBS: {
+  id: MakeupSub | "all";
+  label: string;
+}[] = [
   { id: "all", label: "All" },
   { id: "eyes", label: "Eyes" },
   { id: "lips", label: "Lips" },
@@ -35,12 +50,30 @@ const MAKEUP_SUBS: { id: MakeupSub | "all"; label: string }[] = [
   { id: "lipgloss", label: "Lip Gloss" },
 ];
 
-const CAT_META: Record<Category, { eyebrow: string; title: string }> = {
-  women: { eyebrow: "Women's Collection", title: "Perfumes for Her" },
-  men: { eyebrow: "Men's Collection", title: "Perfumes for Him" },
-  body: { eyebrow: "Body Collection", title: "Skincare & Mists" },
-  hair: { eyebrow: "Hair Collection", title: "Hair Perfumes & Oils" },
-  makeup: { eyebrow: "Makeup Collection", title: "Beauty Essentials" },
+const CAT_META: Record<
+  Category,
+  { eyebrow: string; title: string }
+> = {
+  women: {
+    eyebrow: "Women's Collection",
+    title: "Perfumes for Her",
+  },
+  men: {
+    eyebrow: "Men's Collection",
+    title: "Perfumes for Him",
+  },
+  body: {
+    eyebrow: "Body Collection",
+    title: "Skincare & Mists",
+  },
+  hair: {
+    eyebrow: "Hair Collection",
+    title: "Hair Perfumes & Oils",
+  },
+  makeup: {
+    eyebrow: "Makeup Collection",
+    title: "Beauty Essentials",
+  },
 };
 
 const STRIP_ITEMS = [
@@ -52,7 +85,9 @@ const STRIP_ITEMS = [
   "Luxury Gifting",
 ];
 
-function isCategory(value: string | null): value is Category {
+function isCategory(
+  value: string | null
+): value is Category {
   return (
     value === "women" ||
     value === "men" ||
@@ -66,22 +101,66 @@ function CollectionsInner() {
   const searchParams = useSearchParams();
 
   const catParam = searchParams.get("cat");
-  const startCat: Category = isCategory(catParam) ? catParam : "women";
 
-  const [activeCat, setActiveCat] = useState<Category>(startCat);
-  const [activeSub, setActiveSub] = useState<MakeupSub | "all">("all");
+  const startCat: Category = isCategory(catParam)
+    ? catParam
+    : "women";
 
+  const [activeCat, setActiveCat] =
+    useState<Category>(startCat);
+
+  const [activeSub, setActiveSub] =
+    useState<MakeupSub | "all">("all");
+
+  const [allProducts, setAllProducts] = useState<
+    Product[]
+  >([]);
+
+  const [loading, setLoading] = useState(true);
+
+  // ── FETCH PRODUCTS FROM ADMIN API ──────────
+  useEffect(() => {
+    async function fetchProducts() {
+      try {
+        const res = await fetch(
+          "/api/admin/products"
+        );
+
+        const data = await res.json();
+
+        if (data.success) {
+          setAllProducts(data.products);
+        }
+      } catch (error) {
+        console.error(
+          "Failed to load products",
+          error
+        );
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchProducts();
+  }, []);
+
+  // ── FILTER PRODUCTS ────────────────────────
   const products = useMemo(() => {
-    return PRODUCTS.filter((p) => {
-      if (p.category !== activeCat) return false;
+    return allProducts.filter((p) => {
+      if (p.category !== activeCat) {
+        return false;
+      }
 
-      if (activeCat === "makeup" && activeSub !== "all") {
+      if (
+        activeCat === "makeup" &&
+        activeSub !== "all"
+      ) {
         return p.sub === activeSub;
       }
 
       return true;
     });
-  }, [activeCat, activeSub]);
+  }, [allProducts, activeCat, activeSub]);
 
   const meta = CAT_META[activeCat];
 
@@ -100,12 +179,17 @@ function CollectionsInner() {
 
       <div className={styles.strip}>
         <div className={styles.stripTrack}>
-          {[...STRIP_ITEMS, ...STRIP_ITEMS].map((item, i) => (
-            <span key={`${item}-${i}`} className={styles.stripItem}>
-              {item}
-              <span className={styles.stripDot} />
-            </span>
-          ))}
+          {[...STRIP_ITEMS, ...STRIP_ITEMS].map(
+            (item, i) => (
+              <span
+                key={`${item}-${i}`}
+                className={styles.stripItem}
+              >
+                {item}
+                <span className={styles.stripDot} />
+              </span>
+            )
+          )}
         </div>
       </div>
 
@@ -115,7 +199,9 @@ function CollectionsInner() {
             key={cat.id}
             type="button"
             className={`${styles.catImageCard} ${
-              activeCat === cat.id ? styles.catImageActive : ""
+              activeCat === cat.id
+                ? styles.catImageActive
+                : ""
             }`}
             onClick={() => {
               setActiveCat(cat.id);
@@ -127,7 +213,10 @@ function CollectionsInner() {
               alt={cat.label}
               className={styles.catImage}
             />
-            <span className={styles.catOverlay}>View Collection</span>
+
+            <span className={styles.catOverlay}>
+              View Collection
+            </span>
           </button>
         ))}
       </div>
@@ -139,9 +228,13 @@ function CollectionsInner() {
               key={s.id}
               type="button"
               className={`${styles.subChip} ${
-                activeSub === s.id ? styles.subChipActive : ""
+                activeSub === s.id
+                  ? styles.subChipActive
+                  : ""
               }`}
-              onClick={() => setActiveSub(s.id)}
+              onClick={() =>
+                setActiveSub(s.id)
+              }
             >
               {s.label}
             </button>
@@ -151,8 +244,13 @@ function CollectionsInner() {
 
       <section className={styles.sectionHead}>
         <div>
-          <p className={styles.secEyebrow}>{meta.eyebrow}</p>
-          <h2 className={styles.secTitle}>{meta.title}</h2>
+          <p className={styles.secEyebrow}>
+            {meta.eyebrow}
+          </p>
+
+          <h2 className={styles.secTitle}>
+            {meta.title}
+          </h2>
         </div>
 
         <span className={styles.productCount}>
@@ -160,11 +258,25 @@ function CollectionsInner() {
         </span>
       </section>
 
-      <section className={styles.productGrid}>
-        {products.map((p) => (
-          <ProductCard key={p.id} product={p} />
-        ))}
-      </section>
+      {loading ? (
+        <div
+          style={{
+            padding: "4rem",
+            textAlign: "center",
+          }}
+        >
+          Loading products...
+        </div>
+      ) : (
+        <section className={styles.productGrid}>
+          {products.map((p) => (
+            <ProductCard
+              key={p.id}
+              product={p}
+            />
+          ))}
+        </section>
+      )}
 
       <Footer />
     </main>

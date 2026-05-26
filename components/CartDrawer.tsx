@@ -29,7 +29,9 @@ export default function CartDrawer() {
 
   const [errors, setErrors] = useState<Partial<typeof form>>({});
 
-  const total = totalPrice();
+  const subtotal = totalPrice();
+const deliveryFee = items.length > 0 ? 3 : 0;
+const total = subtotal + deliveryFee;
 
   const validate = () => {
     const e: Partial<typeof form> = {};
@@ -227,12 +229,28 @@ export default function CartDrawer() {
             {items.length > 0 && (
               <div className={styles.cartFooter}>
                 <div className={styles.totalRow}>
-                  <span>Total</span>
+  <span>Subtotal</span>
 
-                  <span className={styles.totalVal}>
-                    ${total.toFixed(2)}
-                  </span>
-                </div>
+  <span className={styles.totalVal}>
+    ${subtotal.toFixed(2)}
+  </span>
+</div>
+
+<div className={styles.totalRow}>
+  <span>Delivery</span>
+
+  <span className={styles.totalVal}>
+    ${deliveryFee.toFixed(2)}
+  </span>
+</div>
+
+<div className={styles.totalRow}>
+  <span>Total</span>
+
+  <span className={styles.totalVal}>
+    ${total.toFixed(2)}
+  </span>
+</div>
 
                 <button
                   className={styles.checkoutBtn}
@@ -278,13 +296,25 @@ export default function CartDrawer() {
                 </div>
               ))}
 
-              <div
-                className={`${styles.summaryRow} ${styles.summaryTotal}`}
-              >
-                <span>Total</span>
+              <div className={styles.summaryRow}>
+  <span>Subtotal</span>
 
-                <span>${total.toFixed(2)}</span>
-              </div>
+  <span>${subtotal.toFixed(2)}</span>
+</div>
+
+<div className={styles.summaryRow}>
+  <span>Delivery</span>
+
+  <span>${deliveryFee.toFixed(2)}</span>
+</div>
+
+<div
+  className={`${styles.summaryRow} ${styles.summaryTotal}`}
+>
+  <span>Total</span>
+
+  <span>${total.toFixed(2)}</span>
+</div>
             </div>
 
             <div className={styles.form}>

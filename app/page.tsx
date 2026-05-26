@@ -124,18 +124,34 @@ export default function Home() {
       </section>
 
       <footer id="contact" className="home-footer">
-        <div className="footer-brand">Amani Wishes</div>
+  <div className="footer-brand">Amani Wishes</div>
 
-        <div className="footer-links">
-          {["Instagram", "Contact", "Location", "Privacy"].map((link) => (
-            <a key={link} href="#" className="footer-link">
-              {link}
-            </a>
-          ))}
-        </div>
+  <div className="footer-links">
+    <a
+      href="https://www.instagram.com/amani.wishes6"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="footer-link"
+    >
+      Instagram
+    </a>
 
-        <p>© 2026 Amani Wishes. All rights reserved.</p>
-      </footer>
+    <a
+      href="https://wa.me/96181023772"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="footer-link"
+    >
+      WhatsApp
+    </a>
+
+    <a href="#about" className="footer-link">
+      About
+    </a>
+  </div>
+
+  <p>© 2026 Amani Wishes. All rights reserved.</p>
+</footer>
     </main>
   );
 }

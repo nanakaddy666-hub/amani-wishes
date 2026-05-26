@@ -5,12 +5,30 @@ export default function Footer() {
   return (
     <footer className={styles.footer} id="contact">
       <div className={styles.brand}>Amani Wishes</div>
+
       <nav className={styles.links}>
-        <Link href="https://instagram.com" target="_blank" className={styles.link}>Instagram</Link>
-        <Link href="/#contact" className={styles.link}>Contact</Link>
-        <Link href="/#about" className={styles.link}>About</Link>
+        <a
+          href="https://www.instagram.com/amani.wishes6"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.link}
+        >
+          Instagram
+        </a>
+
+        <a
+          href="https://wa.me/96181023772"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.link}
+        >
+          WhatsApp
+        </a>
+
+        <Link href="/#about" className={styles.link}>
+          About
+        </Link>
       </nav>
-      <p className={styles.copy}>© {new Date().getFullYear()} Amani Wishes. All rights reserved.</p>
     </footer>
   );
 }
